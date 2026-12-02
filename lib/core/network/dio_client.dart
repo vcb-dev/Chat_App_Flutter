@@ -7,25 +7,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final dioProvider = Provider<Dio>((ref) {
   final session = ref.watch(sessionStorageProvider);
-  final dio = Dio(
-    BaseOptions(
-      baseUrl: Env.apiBaseUrl,
-      connectTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 30),
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
+  final options = BaseOptions(
+    baseUrl: Env.apiBaseUrl,
+    connectTimeout: const Duration(seconds: 15),
+    receiveTimeout: const Duration(seconds: 30),
+    headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+  );
+  final refreshDio = Dio(options);
+  late final Dio dio;
+  dio = Dio(options);
+  dio.interceptors.add(
+    AuthInterceptor(
+      session: session,
+      refreshDio: refreshDio,
+      client: () => dio,
     ),
   );
-
-  dio.interceptors.add(AuthInterceptor(session));
-
   if (kDebugMode) {
-    dio.interceptors.add(
-      LogInterceptor(requestBody: true, responseBody: true),
-    );
+    dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
   }
-
   return dio;
 });
