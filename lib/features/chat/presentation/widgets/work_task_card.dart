@@ -18,8 +18,8 @@ class WorkTaskCard extends StatelessWidget {
     final task = message.task;
     if (task == null) return const SizedBox.shrink();
     final done = task.isDone;
-    final canToggle = myId != null &&
-        (myId == task.assigneeId || myId == task.creatorId);
+    final canToggle =
+        myId != null && (myId == task.assigneeId || myId == task.creatorId);
     final primary = Theme.of(context).colorScheme.primary;
 
     return DecoratedBox(

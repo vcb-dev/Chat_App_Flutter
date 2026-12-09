@@ -25,6 +25,7 @@ class MessageModel {
     this.type = 'text',
     this.task,
     this.poll,
+    this.stickerId,
   });
 
   final String id;
@@ -49,6 +50,7 @@ class MessageModel {
   final String type;
   final MessageTask? task;
   final ChatPoll? poll;
+  final String? stickerId;
   ChatMessage toEntity() => ChatMessage(
     id: id,
     roomId: roomId,
@@ -72,6 +74,7 @@ class MessageModel {
     type: type,
     task: task,
     poll: poll,
+    stickerId: stickerId,
   );
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
@@ -102,8 +105,15 @@ class MessageModel {
       type: json['type']?.toString() ?? 'text',
       task: _taskFromJson(json['task']),
       poll: _pollFromJson(json['poll']),
+      stickerId: _stickerIdFromRich(json['rich']),
     );
   }
+}
+
+String? _stickerIdFromRich(dynamic raw) {
+  if (raw is! Map || raw['type'] != 'sticker') return null;
+  final id = raw['id']?.toString() ?? '';
+  return id.isEmpty ? null : id;
 }
 
 /** _replyToFromJson dùng để parse replyTo từ json */

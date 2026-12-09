@@ -55,6 +55,7 @@ class ChatMessage {
     this.type = 'text',
     this.task,
     this.poll,
+    this.stickerId,
   });
 
   final String id;
@@ -80,6 +81,9 @@ class ChatMessage {
   final MessageTask? task;
   final ChatPoll? poll;
 
+  /// Id trong bộ sticker dựng sẵn (`rich: {type: 'sticker', id}` của Nest).
+  final String? stickerId;
+
   bool get isAgent => role == 'agent';
   bool get isSystem => role == 'system';
   bool get hasImage {
@@ -94,6 +98,29 @@ class ChatMessage {
 
   bool get isTask => type == 'task' && task != null;
   bool get isPoll => poll != null && !recalled;
+  bool get isSticker => stickerId != null && !recalled;
+
+  /// Tin chỉ có vài emoji (web gửi "Emoji lớn" dạng text) → vẽ to, không nền.
+  bool get isBigEmoji {
+    final text = content.trim();
+    if (text.isEmpty || text.length > 8 || hasImage || hasFile) return false;
+    return _emojiOnly.hasMatch(text);
+  }
+}
+
+// Analyzer không hiểu \p{...} dù runtime hỗ trợ (unicode: true).
+final _emojiOnly = RegExp(
+  // ignore: valid_regexps
+  r'^[\p{Extended_Pictographic}\p{Emoji_Presentation}\s\uFE0F\u200D]+$',
+  unicode: true,
+);
+
+class ChatGif {
+  const ChatGif({required this.id, required this.url, required this.preview});
+
+  final String id;
+  final String url;
+  final String preview;
 }
 
 class MessageReplyTo {

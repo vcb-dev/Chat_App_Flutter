@@ -54,13 +54,7 @@ Future<List<PlatformFile>> _readWebFiles(web.FileList files) async {
     if (!isAllowedChatFileName(file.name)) continue;
     if (file.size > kMaxChatFileBytes) continue;
     final buffer = await _readFileBytes(file);
-    picked.add(
-      PlatformFile(
-        name: file.name,
-        size: file.size,
-        bytes: buffer,
-      ),
-    );
+    picked.add(PlatformFile(name: file.name, size: file.size, bytes: buffer));
   }
   return picked;
 }

@@ -189,10 +189,7 @@ class _SeenUserList extends StatelessWidget {
   Widget build(BuildContext context) {
     if (people.isEmpty) {
       return Center(
-        child: Text(
-          emptyLabel,
-          style: const TextStyle(color: Colors.black45),
-        ),
+        child: Text(emptyLabel, style: const TextStyle(color: Colors.black45)),
       );
     }
     return ListView.separated(

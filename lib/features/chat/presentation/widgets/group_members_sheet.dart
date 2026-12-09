@@ -98,9 +98,8 @@ class _GroupMembersSheetState extends ConsumerState<GroupMembersSheet> {
       widget.onChanged?.call();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -125,9 +124,8 @@ class _GroupMembersSheetState extends ConsumerState<GroupMembersSheet> {
       widget.onChanged?.call();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.toString())));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -147,9 +145,9 @@ class _GroupMembersSheetState extends ConsumerState<GroupMembersSheet> {
                   onPressed: _busy
                       ? null
                       : () => setState(() {
-                            _picking = false;
-                            _search.clear();
-                          }),
+                          _picking = false;
+                          _search.clear();
+                        }),
                   icon: const Icon(Icons.arrow_back),
                 )
               : null,
@@ -159,7 +157,9 @@ class _GroupMembersSheetState extends ConsumerState<GroupMembersSheet> {
               if (!_picking && widget.canManage)
                 IconButton(
                   tooltip: 'Thêm thành viên',
-                  onPressed: _busy ? null : () => setState(() => _picking = true),
+                  onPressed: _busy
+                      ? null
+                      : () => setState(() => _picking = true),
                   icon: const Icon(Icons.person_add_alt_1),
                 ),
               IconButton(
@@ -243,8 +243,9 @@ class _GroupMembersSheetState extends ConsumerState<GroupMembersSheet> {
               onRetry: () => ref.invalidate(contactSearchProvider(_query)),
             ),
             data: (users) {
-              final candidates =
-                  users.where((u) => !memberIds.contains(u.id)).toList();
+              final candidates = users
+                  .where((u) => !memberIds.contains(u.id))
+                  .toList();
               if (candidates.isEmpty) {
                 return const Center(child: Text('Không còn người để thêm'));
               }

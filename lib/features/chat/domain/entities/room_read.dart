@@ -37,10 +37,7 @@ class MessageSeenPerson {
 }
 
 class MessageSeenDetails {
-  const MessageSeenDetails({
-    required this.seen,
-    required this.unseen,
-  });
+  const MessageSeenDetails({required this.seen, required this.unseen});
 
   final List<MessageSeenPerson> seen;
   final List<MessageSeenPerson> unseen;
@@ -107,8 +104,7 @@ bool _hasReadThrough({
   required List<String> newestFirstIds,
 }) {
   if (read.lastReadMessageId == messageId) return true;
-  if (read.lastReadAt != null &&
-      !read.lastReadAt!.isBefore(messageCreatedAt)) {
+  if (read.lastReadAt != null && !read.lastReadAt!.isBefore(messageCreatedAt)) {
     return true;
   }
   final lastIdx = newestFirstIds.indexOf(read.lastReadMessageId ?? '');

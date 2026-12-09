@@ -89,9 +89,7 @@ class _ReactionUsersSheetState extends State<_ReactionUsersSheet> {
                         Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: ChoiceChip(
-                            label: Text(
-                              '${reaction.emoji} ${reaction.count}',
-                            ),
+                            label: Text('${reaction.emoji} ${reaction.count}'),
                             selected: reaction.emoji == _emoji,
                             onSelected: (_) =>
                                 setState(() => _emoji = reaction.emoji),

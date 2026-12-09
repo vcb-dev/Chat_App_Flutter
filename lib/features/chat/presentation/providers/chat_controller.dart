@@ -21,6 +21,11 @@ final chatControllerProvider = ChangeNotifierProvider.autoDispose
       return controller;
     });
 
+final gifSearchProvider = FutureProvider.autoDispose
+    .family<List<ChatGif>, String>(
+      (ref, query) => ref.watch(chatRepositoryProvider).searchGifs(query),
+    );
+
 class ChatController extends ChangeNotifier {
   ChatController(this._ref, this.roomId);
 
@@ -534,6 +539,39 @@ class ChatController extends ChangeNotifier {
         replyToId: _replyingTo?.id,
       );
       // Socket thường echo trước khi POST trả về — cùng id thì không thêm lần 2.
+      _upsert(sent, insertIfMissing: true);
+      clearReply();
+      await _markLatestRead();
+    } on Failure catch (e) {
+      _error = e.message;
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _sending = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> sendGif(String url) => _sendWith(
+    (replyId) => _repo.sendGifMessage(roomId, url: url, replyToId: replyId),
+  );
+
+  Future<void> sendSticker(String stickerId) => _sendWith(
+    (replyId) => _repo.sendStickerMessage(
+      roomId,
+      stickerId: stickerId,
+      replyToId: replyId,
+    ),
+  );
+
+  Future<void> _sendWith(
+    Future<ChatMessage> Function(String? replyToId) request,
+  ) async {
+    _sending = true;
+    _error = null;
+    notifyListeners();
+    try {
+      final sent = await request(_replyingTo?.id);
       _upsert(sent, insertIfMissing: true);
       clearReply();
       await _markLatestRead();

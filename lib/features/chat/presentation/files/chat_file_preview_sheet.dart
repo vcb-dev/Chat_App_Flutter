@@ -4,10 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 class ChatFilePreviewResult {
-  const ChatFilePreviewResult({
-    required this.files,
-    required this.caption,
-  });
+  const ChatFilePreviewResult({required this.files, required this.caption});
 
   final List<PlatformFile> files;
   final String caption;
@@ -136,9 +133,7 @@ class _ChatFilePreviewSheetState extends State<ChatFilePreviewSheet> {
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             child: Text(
-              _files.length <= 1
-                  ? 'Gửi tệp'
-                  : 'Gửi ${_files.length} tệp',
+              _files.length <= 1 ? 'Gửi tệp' : 'Gửi ${_files.length} tệp',
             ),
           ),
         ],

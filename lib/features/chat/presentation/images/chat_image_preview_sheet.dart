@@ -174,9 +174,7 @@ class _ChatImagePreviewSheetState extends State<ChatImagePreviewSheet> {
               padding: const EdgeInsets.symmetric(vertical: 14),
             ),
             child: Text(
-              _files.length <= 1
-                  ? 'Gửi ảnh'
-                  : 'Gửi ${_files.length} ảnh',
+              _files.length <= 1 ? 'Gửi ảnh' : 'Gửi ${_files.length} ảnh',
             ),
           ),
         ],
@@ -186,10 +184,7 @@ class _ChatImagePreviewSheetState extends State<ChatImagePreviewSheet> {
 }
 
 class ChatImagePreviewResult {
-  const ChatImagePreviewResult({
-    required this.files,
-    required this.caption,
-  });
+  const ChatImagePreviewResult({required this.files, required this.caption});
 
   final List<XFile> files;
   final String caption;

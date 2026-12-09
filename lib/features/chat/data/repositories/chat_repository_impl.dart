@@ -51,6 +51,64 @@ class ChatRepositoryImpl implements ChatRepository {
     }
   }
 
+  /**
+ * Gửi tin nhắn GIF từ remote
+ */
+  @override
+  Future<ChatMessage> sendGifMessage(
+    String roomId, {
+    required String url,
+    String? replyToId,
+  }) async {
+    try {
+      final image = await _remote.attachRemoteImage(roomId, url);
+      if (image.id.isEmpty) {
+        throw StateError('Gắn GIF không trả id');
+      }
+      final model = await _remote.sendMessage(
+        roomId,
+        imageId: image.id,
+        replyToId: replyToId,
+      );
+      return model.toEntity();
+    } catch (e) {
+      throw mapException(e);
+    }
+  }
+
+  /**
+ * Gửi tin nhắn sticker từ remote
+ */
+  @override
+  Future<ChatMessage> sendStickerMessage(
+    String roomId, {
+    required String stickerId,
+    String? replyToId,
+  }) async {
+    try {
+      final model = await _remote.sendMessage(
+        roomId,
+        replyToId: replyToId,
+        rich: {'type': 'sticker', 'id': stickerId},
+      );
+      return model.toEntity();
+    } catch (e) {
+      throw mapException(e);
+    }
+  }
+
+  /**
+ * Tìm GIF từ remote
+ */
+  @override
+  Future<List<ChatGif>> searchGifs(String query) async {
+    try {
+      return await _remote.searchGifs(query);
+    } catch (e) {
+      throw mapException(e);
+    }
+  }
+
   @override
   Future<ChatMessage> sendFileMessage(
     String roomId, {
