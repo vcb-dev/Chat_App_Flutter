@@ -20,10 +20,8 @@ Future<void> pickAndSendChatFiles(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => ChatFilePreviewSheet(
-        files: picked,
-        initialCaption: caption,
-      ),
+      builder: (ctx) =>
+          ChatFilePreviewSheet(files: picked, initialCaption: caption),
     );
     if (!context.mounted || result == null || result.files.isEmpty) return;
 
@@ -46,10 +44,9 @@ Future<void> pickAndSendChatFiles(
     }
     if (!context.mounted) return;
 
-    await ref.read(chatControllerProvider(roomId).notifier).sendFiles(
-          items: items,
-          caption: cap,
-        );
+    await ref
+        .read(chatControllerProvider(roomId).notifier)
+        .sendFiles(items: items, caption: cap);
   } on MissingPluginException {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -61,8 +58,7 @@ Future<void> pickAndSendChatFiles(
     );
   } catch (e) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Không gửi được tệp: $e')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Không gửi được tệp: $e')));
   }
 }

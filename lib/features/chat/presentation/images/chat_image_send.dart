@@ -18,15 +18,12 @@ Future<void> pickAndSendChatImage(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => ChatImagePreviewSheet(
-        files: picked,
-        initialCaption: caption,
-      ),
+      builder: (ctx) =>
+          ChatImagePreviewSheet(files: picked, initialCaption: caption),
     );
     if (!context.mounted || result == null || result.files.isEmpty) return;
 
-    final cap =
-        result.caption.isEmpty ? null : result.caption;
+    final cap = result.caption.isEmpty ? null : result.caption;
     final items = <({List<int> bytes, String filename})>[];
     for (final file in result.files) {
       items.add((
@@ -36,14 +33,12 @@ Future<void> pickAndSendChatImage(
     }
     if (!context.mounted) return;
 
-    await ref.read(chatControllerProvider(roomId).notifier).sendImages(
-          items: items,
-          caption: cap,
-        );
+    await ref
+        .read(chatControllerProvider(roomId).notifier)
+        .sendImages(items: items, caption: cap);
   } catch (e) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Không gửi được ảnh: $e')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Không gửi được ảnh: $e')));
   }
 }

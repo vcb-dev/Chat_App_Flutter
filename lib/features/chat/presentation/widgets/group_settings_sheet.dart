@@ -61,7 +61,9 @@ class _GroupSettingsSheetState extends ConsumerState<GroupSettingsSheet> {
   }
 
   void _apply(RoomPublic room) {
-    ref.read(conversationsInboxProvider.notifier).applyRoomMeta(
+    ref
+        .read(conversationsInboxProvider.notifier)
+        .applyRoomMeta(
           id: widget.roomId,
           title: room.name,
           avatarUrl: room.avatarUrl,
@@ -90,9 +92,8 @@ class _GroupSettingsSheetState extends ConsumerState<GroupSettingsSheet> {
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -117,15 +118,13 @@ class _GroupSettingsSheetState extends ConsumerState<GroupSettingsSheet> {
         _apply(room);
         _busy = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Đã cập nhật ảnh nhóm')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Đã cập nhật ảnh nhóm')));
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
     }
   }
 

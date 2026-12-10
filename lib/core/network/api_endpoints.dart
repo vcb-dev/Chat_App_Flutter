@@ -15,6 +15,9 @@ abstract final class ApiEndpoints {
   static const inboxSearch = '/rooms/search';
   static String conversationMessages(String id) => '/rooms/$id/messages';
   static String roomImages(String roomId) => '/rooms/$roomId/images';
+  static String roomRemoteImage(String roomId) =>
+      '/rooms/$roomId/images/remote';
+  static const gifs = '/gifs';
   static String roomFiles(String roomId) => '/rooms/$roomId/files';
   static String roomLinks(String roomId) => '/rooms/$roomId/links';
   static String markRoomRead(String roomId) => '/rooms/$roomId/read';

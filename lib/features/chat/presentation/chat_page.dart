@@ -14,11 +14,13 @@ import 'package:chat_app/features/chat/presentation/conversation_info_page.dart'
 import 'package:chat_app/features/chat/presentation/widgets/create_poll_sheet.dart';
 import 'package:chat_app/features/chat/presentation/widgets/create_reminder_sheet.dart';
 import 'package:chat_app/features/chat/presentation/widgets/create_task_sheet.dart';
+import 'package:chat_app/features/chat/presentation/widgets/emoji_sticker_sheet.dart';
 import 'package:chat_app/features/chat/presentation/widgets/message_actions_sheet.dart';
 import 'package:chat_app/features/chat/presentation/widgets/message_seen_sheet.dart';
 import 'package:chat_app/features/chat/presentation/widgets/pinned_messages_sheet.dart';
 import 'package:chat_app/features/chat/presentation/widgets/poll_card.dart';
 import 'package:chat_app/features/chat/presentation/widgets/reaction_users_sheet.dart';
+import 'package:chat_app/features/chat/presentation/widgets/sticker_card.dart';
 import 'package:chat_app/features/chat/presentation/widgets/work_task_card.dart';
 import 'package:chat_app/features/conversations/presentation/providers/conversations_provider.dart';
 import 'package:chat_app/features/presence/presentation/presence_provider.dart';
@@ -94,6 +96,30 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     await ref
         .read(chatControllerProvider(widget.conversationId).notifier)
         .send(text);
+  }
+
+  void _openStickers() {
+    final chat = ref.read(
+      chatControllerProvider(widget.conversationId).notifier,
+    );
+    showEmojiStickerSheet(
+      context: context,
+      onEmoji: _insertEmoji,
+      onBigEmoji: chat.send,
+      onSticker: chat.sendSticker,
+      onGif: chat.sendGif,
+    );
+  }
+
+  void _insertEmoji(String emoji) {
+    final value = _composer.value;
+    final sel = value.selection;
+    final start = sel.isValid ? sel.start : value.text.length;
+    final end = sel.isValid ? sel.end : value.text.length;
+    _composer.value = TextEditingValue(
+      text: value.text.replaceRange(start, end, emoji),
+      selection: TextSelection.collapsed(offset: start + emoji.length),
+    );
   }
 
   Future<void> _pickImage() async {
@@ -421,6 +447,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                       onSend: _send,
                       onPickImage: _pickImage,
                       onPickFile: _pickFile,
+                      onOpenStickers: _openStickers,
                       onCreateTask: _createTask,
                       onCreatePoll: widget.isGroup ? _createPoll : null,
                       onCreateReminder: _createReminder,
@@ -945,6 +972,12 @@ class _BubbleBody extends StatelessWidget {
         onToggle: () => onToggleTask(message),
       );
     }
+    if (message.isSticker) {
+      return StickerCard(id: message.stickerId!);
+    }
+    if (message.isBigEmoji && message.replyTo == null && !message.recalled) {
+      return Text(message.content.trim(), style: const TextStyle(fontSize: 44));
+    }
 
     if (message.recalled) {
       return DecoratedBox(
@@ -1296,6 +1329,7 @@ class _MessageComposer extends StatefulWidget {
     required this.onSend,
     required this.onPickImage,
     required this.onPickFile,
+    required this.onOpenStickers,
     this.onCreateTask,
     this.onCreatePoll,
     this.replyingTo,
@@ -1309,6 +1343,7 @@ class _MessageComposer extends StatefulWidget {
   final VoidCallback onSend;
   final VoidCallback onPickImage;
   final VoidCallback onPickFile;
+  final VoidCallback onOpenStickers;
   final VoidCallback? onCreateTask;
   final VoidCallback? onCreatePoll;
   final ChatMessage? replyingTo;
@@ -1452,6 +1487,16 @@ class _MessageComposerState extends State<_MessageComposer> {
                         hintText: reply == null
                             ? 'Tin nhắn'
                             : 'Trả lời ${reply.authorName}',
+                        suffixIcon: IconButton(
+                          onPressed: widget.sending
+                              ? null
+                              : widget.onOpenStickers,
+                          icon: Icon(
+                            Icons.emoji_emotions_outlined,
+                            color: primary,
+                          ),
+                          tooltip: 'Emoji / sticker / GIF',
+                        ),
                         filled: true,
                         fillColor: const Color(0xFFF0F2F5),
                         border: OutlineInputBorder(

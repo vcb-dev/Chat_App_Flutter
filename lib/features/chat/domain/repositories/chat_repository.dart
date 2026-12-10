@@ -22,6 +22,17 @@ abstract interface class ChatRepository {
     String? caption,
     String? replyToId,
   });
+  Future<ChatMessage> sendGifMessage(
+    String roomId, {
+    required String url,
+    String? replyToId,
+  });
+  Future<ChatMessage> sendStickerMessage(
+    String roomId, {
+    required String stickerId,
+    String? replyToId,
+  });
+  Future<List<ChatGif>> searchGifs(String query);
   Future<ChatMessage> sendFileMessage(
     String roomId, {
     required List<int> bytes,

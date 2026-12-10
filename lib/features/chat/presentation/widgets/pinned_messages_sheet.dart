@@ -66,10 +66,8 @@ Future<void> showPinnedMessagesSheet({
       initialChildSize: 0.52,
       minChildSize: 0.34,
       maxChildSize: 0.92,
-      builder: (context, scroll) => PinnedMessagesSheet(
-        roomId: roomId,
-        scrollController: scroll,
-      ),
+      builder: (context, scroll) =>
+          PinnedMessagesSheet(roomId: roomId, scrollController: scroll),
     ),
   );
 }
@@ -207,15 +205,18 @@ class PinnedMessagesSheet extends ConsumerWidget {
                 children: [
                   Transform.rotate(
                     angle: 0.55,
-                    child: Icon(Icons.push_pin, size: 18, color: scheme.primary),
+                    child: Icon(
+                      Icons.push_pin,
+                      size: 18,
+                      color: scheme.primary,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Tin đã ghim',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                      style: Theme.of(context).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
                   IconButton(
@@ -370,10 +371,7 @@ class _PinnedMessageTile extends StatelessWidget {
                   ],
                 ),
               ),
-              TextButton(
-                onPressed: onUnpin,
-                child: const Text('Bỏ ghim'),
-              ),
+              TextButton(onPressed: onUnpin, child: const Text('Bỏ ghim')),
             ],
           ),
         ),
@@ -541,9 +539,7 @@ void _openPinnedImage(BuildContext context, String url) {
     context: context,
     builder: (ctx) => Dialog(
       insetPadding: const EdgeInsets.all(16),
-      child: InteractiveViewer(
-        child: Image.network(url, fit: BoxFit.contain),
-      ),
+      child: InteractiveViewer(child: Image.network(url, fit: BoxFit.contain)),
     ),
   );
 }
@@ -553,8 +549,7 @@ Future<void> _openPinnedFile(BuildContext context, String url) async {
   if (uri == null) return;
   final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
   if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Không mở được tệp')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Không mở được tệp')));
   }
 }

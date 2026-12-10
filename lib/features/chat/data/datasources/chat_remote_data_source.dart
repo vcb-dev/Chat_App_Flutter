@@ -38,8 +38,9 @@ class ChatRemoteDataSource {
     String? imageId,
     String? fileId,
     String? replyToId,
+    Map<String, dynamic>? rich,
   }) async {
-    final data = <String, dynamic>{};
+    final data = <String, dynamic>{'rich': ?rich};
     final text = content?.trim() ?? '';
     if (text.isNotEmpty) {
       data['content'] = text;
@@ -81,6 +82,24 @@ class ChatRemoteDataSource {
       ),
     );
     return RoomImageModel.fromJson(response.data ?? {});
+  }
+
+  /// Nest tải GIF từ link về lưu như ảnh của phòng, trả id để gửi kèm tin.
+  Future<RoomImageModel> attachRemoteImage(String roomId, String url) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      ApiEndpoints.roomRemoteImage(roomId),
+      data: {'url': url},
+    );
+    return RoomImageModel.fromJson(response.data ?? {});
+  }
+
+  Future<List<ChatGif>> searchGifs(String query) async {
+    final q = query.trim();
+    final response = await _dio.get<dynamic>(
+      ApiEndpoints.gifs,
+      queryParameters: {if (q.isNotEmpty) 'q': q},
+    );
+    return parseGifs(response.data);
   }
 
   Future<RoomFileModel> uploadRoomFile({
@@ -323,6 +342,25 @@ MessagesPage parseMessagesPage(dynamic data) {
     hasMore: hasMore,
     nextCursor: nextCursor,
   );
+}
+
+/// đây là API để tìm kiếm GIFs trong phòng chat
+List<ChatGif> parseGifs(dynamic data) {
+  final items = data is Map ? data['items'] : null;
+  if (items is! List) return const [];
+  return items
+      .whereType<Map>()
+      .map((item) {
+        final url = item['url']?.toString() ?? '';
+        final preview = item['preview']?.toString() ?? '';
+        return ChatGif(
+          id: item['id']?.toString() ?? url,
+          url: url,
+          preview: preview.isEmpty ? url : preview,
+        );
+      })
+      .where((gif) => gif.url.isNotEmpty)
+      .toList();
 }
 
 List<ChatMessage> _mapMessages(List<dynamic> list) {
