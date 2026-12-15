@@ -135,6 +135,7 @@ class NewsFeedItemModel {
       excerpt: card.excerpt,
       blocks: post.blocks,
       images: post.images,
+      videos: post.videos,
       cover: coverEntity,
       author: card.author,
       source: card.source,

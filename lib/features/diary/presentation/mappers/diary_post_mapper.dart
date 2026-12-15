@@ -64,6 +64,7 @@ extension NewsFeedItemDiary on NewsFeedItem {
         blocks: blocks,
         images: images,
       ),
+      videos: newsFeedVideos(blocks: blocks, videos: videos),
       likeCount: likeCount,
       commentCount: commentCount,
       likedByMe: likedByMe,

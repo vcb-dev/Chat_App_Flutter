@@ -1,5 +1,6 @@
 import 'package:chat_app/features/news/domain/entities/news_block.dart';
 import 'package:chat_app/features/news/domain/entities/news_image.dart';
+import 'package:chat_app/features/news/domain/entities/news_video.dart';
 
 enum NewsPostStatus { draft, published }
 
@@ -13,12 +14,14 @@ class NewsPost {
     required this.updatedAtIso,
     this.cover,
     this.publishedAt,
+    this.videos = const [],
   });
 
   final String id;
   final String title;
   final List<NewsBlock> blocks;
   final List<NewsImage> images;
+  final List<NewsVideo> videos;
   final NewsImage? cover;
   final NewsPostStatus status;
   final String? publishedAt; // ISO từ API

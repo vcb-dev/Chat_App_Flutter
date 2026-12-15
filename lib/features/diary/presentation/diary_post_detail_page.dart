@@ -8,6 +8,7 @@ import 'package:chat_app/features/diary/presentation/widgets/diary_avatar.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_comment_composer.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_compose_sheet.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_image_grid.dart';
+import 'package:chat_app/features/diary/presentation/widgets/diary_video_player.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_news_comments.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_post_engagement.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_post_menu.dart';
@@ -148,6 +149,8 @@ class _DiaryPostDetailPageState extends ConsumerState<DiaryPostDetailPage> {
                 child: _BlockText(blocks: data.item.blocks),
               ),
               DiaryImageGrid(urls: post.imageUrls),
+              for (final video in post.videos)
+                DiaryVideoPlayer(key: ValueKey(video.id), video: video),
               DiaryPostEngagement(
                 post: post,
                 onLike: () => _toggleLike(post),

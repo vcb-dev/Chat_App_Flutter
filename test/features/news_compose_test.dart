@@ -38,4 +38,25 @@ void main() {
       'Tiêu đề\nĐoạn hai',
     );
   });
+
+  test('composeToPost keeps video blocks the composer cannot edit', () {
+    final out = composeToPost(
+      text: 'Tiêu đề\n\nĐoạn mới',
+      images: const [],
+      previousBlocks: const [
+        NewsBlock.paragraph('Đoạn cũ'),
+        NewsBlock.video(videoId: 'v1'),
+      ],
+    );
+    expect(
+      out.blocks
+          .where((b) => b.type == NewsBlockType.video)
+          .map((b) => b.videoId),
+      ['v1'],
+    );
+    expect(
+      postToCompose(title: out.title, blocks: out.blocks),
+      'Tiêu đề\nĐoạn mới',
+    );
+  });
 }
