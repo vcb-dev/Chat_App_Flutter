@@ -2,6 +2,7 @@ import 'package:chat_app/features/news/domain/entities/news_block.dart';
 import 'package:chat_app/features/news/domain/entities/news_card.dart';
 import 'package:chat_app/features/news/domain/entities/news_comment.dart';
 import 'package:chat_app/features/news/domain/entities/news_image.dart';
+import 'package:chat_app/features/news/domain/entities/news_video.dart';
 
 class NewsFeedItem {
   const NewsFeedItem({
@@ -14,6 +15,7 @@ class NewsFeedItem {
     required this.likeCount,
     required this.commentCount,
     this.cover,
+    this.videos = const [],
     this.author,
     this.source,
     this.likedByMe = false,
@@ -26,6 +28,7 @@ class NewsFeedItem {
   final String excerpt;
   final List<NewsBlock> blocks;
   final List<NewsImage> images;
+  final List<NewsVideo> videos;
   final NewsImage? cover;
   final NewsAuthor? author;
   final NewsSource? source;

@@ -1,6 +1,7 @@
 import 'package:chat_app/features/news/domain/entities/news_block.dart';
 import 'package:chat_app/features/news/domain/entities/news_image.dart';
 import 'package:chat_app/features/news/domain/entities/news_post.dart';
+import 'package:chat_app/features/news/domain/entities/news_video.dart';
 
 class NewsImageModel {
   NewsImageModel.fromJson(Map<String, dynamic> json)
@@ -26,6 +27,7 @@ NewsBlock _blockFromJson(Map<String, dynamic> json) {
       imageId: json['imageId']?.toString() ?? '',
       caption: json['caption']?.toString() ?? '',
     ),
+    'video' => NewsBlock.video(videoId: json['videoId']?.toString() ?? ''),
     _ => NewsBlock.paragraph(json['text']?.toString() ?? ''),
   };
 }
@@ -47,12 +49,24 @@ class NewsPostModel {
           .whereType<Map<String, dynamic>>()
           .map((e) => NewsImageModel.fromJson(e).toEntity())
           .toList(),
+      videos = (json['videos'] as List<dynamic>? ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .map(
+            (e) => NewsVideo(
+              id: e['id']?.toString() ?? '',
+              url: e['url']?.toString() ?? '',
+              posterUrl: e['posterUrl']?.toString() ?? '',
+            ),
+          )
+          .where((v) => v.url.isNotEmpty)
+          .toList(),
       cover = _cover(json['cover']);
 
   final String id;
   final String title;
   final List<NewsBlock> blocks;
   final List<NewsImage> images;
+  final List<NewsVideo> videos;
   final NewsImage? cover;
   final NewsPostStatus status;
   final String? publishedAt;
@@ -68,6 +82,7 @@ class NewsPostModel {
     title: title,
     blocks: blocks,
     images: images,
+    videos: videos,
     cover: cover,
     status: status,
     publishedAt: publishedAt,

@@ -3,6 +3,7 @@ import 'package:chat_app/features/diary/presentation/diary_time.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_avatar.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_comment_composer.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_image_grid.dart';
+import 'package:chat_app/features/diary/presentation/widgets/diary_video_player.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_news_comments.dart';
 import 'package:chat_app/features/diary/presentation/widgets/diary_post_engagement.dart';
 import 'package:flutter/material.dart';
@@ -88,7 +89,9 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
               12,
               0,
               12,
-              widget.post.imageUrls.isEmpty ? 10 : 4,
+              widget.post.imageUrls.isEmpty && widget.post.videos.isEmpty
+                  ? 10
+                  : 4,
             ),
             child: Text(
               widget.post.caption.trim(),
@@ -98,6 +101,8 @@ class _DiaryPostCardState extends State<DiaryPostCard> {
             ),
           ),
         DiaryImageGrid(urls: widget.post.imageUrls),
+        for (final video in widget.post.videos)
+          DiaryVideoPlayer(key: ValueKey(video.id), video: video),
       ],
     );
 

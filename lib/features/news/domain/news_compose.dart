@@ -81,6 +81,8 @@ ComposedPost composeToPost({
           (img) =>
               NewsBlock.image(imageId: img.id, caption: captions[img.id] ?? ''),
         ),
+    // Hộp đăng không sửa được video, giữ nguyên khối cũ; bỏ đi thì BE xoá luôn tệp video.
+    ...previousBlocks.where((b) => b.type == NewsBlockType.video),
   ];
 
   if (blocks.length > NewsLimits.blocks) {

@@ -1,4 +1,5 @@
 import 'package:chat_app/features/news/domain/entities/news_comment.dart';
+import 'package:chat_app/features/news/domain/entities/news_video.dart';
 
 class DiaryAuthor {
   const DiaryAuthor({
@@ -31,6 +32,7 @@ class DiaryPost {
     required this.caption,
     required this.createdAt,
     this.imageUrls = const [],
+    this.videos = const [],
     this.likeCount = 0,
     this.commentCount = 0,
     this.likedByMe = false,
@@ -44,6 +46,7 @@ class DiaryPost {
   final String caption;
   final DateTime createdAt;
   final List<String> imageUrls;
+  final List<NewsVideo> videos;
   final int likeCount;
   final int commentCount;
   final bool likedByMe;
@@ -64,6 +67,7 @@ class DiaryPost {
       caption: caption,
       createdAt: createdAt,
       imageUrls: imageUrls,
+      videos: videos,
       likeCount: likeCount ?? this.likeCount,
       commentCount: commentCount ?? this.commentCount,
       likedByMe: likedByMe ?? this.likedByMe,

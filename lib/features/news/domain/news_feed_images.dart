@@ -1,5 +1,6 @@
 import 'package:chat_app/features/news/domain/entities/news_block.dart';
 import 'package:chat_app/features/news/domain/entities/news_image.dart';
+import 'package:chat_app/features/news/domain/entities/news_video.dart';
 
 /// Thứ tự ảnh giống web `feedImages`: cover trước, rồi khối image trong blocks.
 List<NewsImage> newsFeedImages({
@@ -41,4 +42,17 @@ List<String> newsFeedImageUrls({
       .map((img) => img.displayUrl.isNotEmpty ? img.displayUrl : img.url)
       .where((url) => url.isNotEmpty)
       .toList();
+}
+
+/// Video theo thứ tự khối video trong bài.
+List<NewsVideo> newsFeedVideos({
+  required List<NewsBlock> blocks,
+  required List<NewsVideo> videos,
+}) {
+  final byId = {for (final v in videos) v.id: v};
+  return [
+    for (final block in blocks)
+      if (block.type == NewsBlockType.video && byId[block.videoId] != null)
+        byId[block.videoId]!,
+  ];
 }
