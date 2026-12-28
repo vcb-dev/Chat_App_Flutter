@@ -19,9 +19,14 @@ class NewsRepositoryImpl implements NewsRepository {
   Future<NewsPostPage> fetchPublishedPosts({
     int limit = 20,
     String? cursor,
+    String? source,
   }) async {
     try {
-      return await _remote.fetchPublishedPosts(limit: limit, cursor: cursor);
+      return await _remote.fetchPublishedPosts(
+        limit: limit,
+        cursor: cursor,
+        source: source,
+      );
     } catch (e) {
       throw mapException(e);
     }

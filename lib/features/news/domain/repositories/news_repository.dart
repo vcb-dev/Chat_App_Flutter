@@ -15,7 +15,11 @@ class NewsReactionSnapshot {
 }
 
 abstract interface class NewsRepository {
-  Future<NewsPostPage> fetchPublishedPosts({int limit = 20, String? cursor});
+  Future<NewsPostPage> fetchPublishedPosts({
+    int limit = 20,
+    String? cursor,
+    String? source,
+  });
 
   Future<NewsFeedItem> fetchPost(String id);
 

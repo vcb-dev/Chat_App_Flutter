@@ -11,7 +11,7 @@ final diaryNewsSyncProvider = Provider<void>((ref) {
   final socket = ref.read(chatSocketClientProvider);
 
   final published = socket.newsPublished.listen((_) {
-    ref.invalidate(diaryFeedProvider);
+    invalidateAllDiaryFeeds(ref);
   });
   final notifications = socket.newsNotifications.listen((data) {
     final count = (data['unread'] as num?)?.toInt();

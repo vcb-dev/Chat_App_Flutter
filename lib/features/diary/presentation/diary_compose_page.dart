@@ -91,7 +91,7 @@ class _DiaryComposePageState extends ConsumerState<DiaryComposePage> {
         : await notifier.publish(_text.text);
     if (!mounted) return;
     if (ok) {
-      await ref.read(diaryFeedProvider.notifier).refresh();
+      invalidateAllDiaryFeeds(ref);
       final editId = widget.editPostId;
       if (editId != null) {
         ref.invalidate(diaryPostDetailProvider(editId));
