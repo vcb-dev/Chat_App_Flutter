@@ -1,6 +1,7 @@
 /// Path Nest API — chỉnh cho khớp repo BE của bạn.
 abstract final class ApiEndpoints {
-  static const authLogin = '/auth/login';
+  static const authProviders = '/auth/providers';
+  static const authGoogleExchange = '/auth/google/exchange';
   static const authLogout = '/auth/logout';
   static const authMe = '/auth/me';
   static const authMeAvatar = '/auth/me/avatar';

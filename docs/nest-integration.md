@@ -20,28 +20,25 @@ Nest cần **CORS** cho web (nếu có) và cho phép origin dev.
 
 Chỉnh `lib/core/network/api_endpoints.dart` nếu Nest dùng prefix khác (`/api/v1/...`).
 
-### POST `/auth/login`
+### Đăng nhập Google (app mobile)
 
-Body:
+1. Mở trình duyệt: `GET {API}/auth/google/start?client=mobile`
+2. Sau khi chọn Gmail, BE redirect `chatvcb://login?login_code=…` (mã một lần, ~60s)
+3. `POST /auth/google/exchange` body `{ "code": "…" }`
 
-```json
-{ "email": "...", "password": "..." }
-```
-
-Response (một trong các key token):
+Response (Bearer):
 
 ```json
 {
-  "accessToken": "jwt...",
-  "user": {
-    "id": "uuid",
-    "displayName": "Tên",
-    "email": "user@company.local"
-  }
+  "token": "jwt...",
+  "refreshToken": "...",
+  "user": { "id": "uuid", "name": "Tên", "email": "user@company.local" }
 }
 ```
 
-App cũng chấp nhận `access_token`, `token`, và field user `name`.
+App parse `token` / `accessToken` và `refreshToken` qua `LoginResponse.fromJson`.
+
+`GET /auth/providers` → `{ "google": true }` khi BE đã cấu hình Google OAuth.
 
 ### POST `/auth/logout` (optional)
 
@@ -58,7 +55,7 @@ Response: mảng JSON, map theo `ConversationModel.fromJson` (`id`, `title`, `ty
 
 ## Luồng auth trên FE
 
-1. Login → Nest trả JWT → lưu `flutter_secure_storage`.
+1. Google login → exchange → Nest trả JWT → lưu `flutter_secure_storage`.
 2. Mọi request Dio qua `AuthInterceptor` header `Authorization: Bearer ...`.
 3. Mở app → `restoreSession()` đọc token + user, GoRouter giữ đăng nhập.
 
@@ -69,4 +66,4 @@ Response: mảng JSON, map theo `ConversationModel.fromJson` (`id`, `title`, `ty
 | `api_endpoints.dart` | Path Nest |
 | `login_response.dart` | Parse JSON login |
 | `conversation_model.dart` | Parse danh sách chat |
-| `auth_remote_data_source.dart` | Body login nếu dùng `username` |
+| `auth_remote_data_source.dart` | Google exchange nếu BE đổi body |

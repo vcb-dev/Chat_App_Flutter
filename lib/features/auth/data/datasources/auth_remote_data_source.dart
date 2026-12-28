@@ -9,13 +9,18 @@ class AuthRemoteDataSource {
 
   final Dio _dio;
 
-  Future<LoginResponse> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<({bool google})> authProviders() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      ApiEndpoints.authProviders,
+    );
+    final data = response.data ?? {};
+    return (google: data['google'] != false);
+  }
+
+  Future<LoginResponse> exchangeGoogle(String code) async {
     final response = await _dio.post<Map<String, dynamic>>(
-      ApiEndpoints.authLogin,
-      data: {'email': email, 'password': password},
+      ApiEndpoints.authGoogleExchange,
+      data: {'code': code},
     );
     return LoginResponse.fromJson(response.data ?? {});
   }

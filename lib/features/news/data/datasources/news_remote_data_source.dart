@@ -24,12 +24,14 @@ class NewsRemoteDataSource {
   Future<NewsPostPage> fetchPublishedPosts({
     int limit = 20,
     String? cursor,
+    String? source,
   }) async {
     final response = await _dio.get<Map<String, dynamic>>(
       ApiEndpoints.newsPosts,
       queryParameters: {
         'limit': limit,
         if (cursor != null && cursor.isNotEmpty) 'cursor': cursor,
+        if (source != null && source.isNotEmpty) 'source': source,
       },
     );
     return NewsPostPageModel.fromJson(response.data ?? {}).toEntity();

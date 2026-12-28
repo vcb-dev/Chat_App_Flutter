@@ -17,7 +17,7 @@ class AuthInterceptor extends Interceptor {
   Future<void>? _ongoing;
 
   static const _skip = {
-    ApiEndpoints.authLogin,
+    ApiEndpoints.authGoogleExchange,
     ApiEndpoints.authRefresh,
     ApiEndpoints.authLogout,
   };

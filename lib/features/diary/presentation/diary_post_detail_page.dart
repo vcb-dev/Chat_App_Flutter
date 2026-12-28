@@ -207,7 +207,7 @@ class _DiaryPostDetailPageState extends ConsumerState<DiaryPostDetailPage> {
           likeCount: snapshot.total,
         );
       });
-      ref.invalidate(diaryFeedProvider);
+      invalidateAllDiaryFeeds(ref);
       ref.invalidate(newsPostReactionUsersProvider(post.id));
     } catch (_) {}
   }

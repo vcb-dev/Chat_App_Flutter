@@ -35,12 +35,13 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<User> signIn({required String email, required String password}) async {
-    if (email.isEmpty || password.isEmpty) {
-      throw ArgumentError('Email và mật khẩu không được trống');
+  Future<User> signInWithGoogleCode(String code) async {
+    final trimmed = code.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError('Mã đăng nhập không hợp lệ');
     }
     try {
-      final result = await _remote.login(email: email, password: password);
+      final result = await _remote.exchangeGoogle(trimmed);
       if (result.refreshToken.isEmpty) {
         throw StateError('Login response missing refresh token');
       }

@@ -41,7 +41,7 @@ final sessionResetProvider = Provider<void>((ref) {
       ref.invalidate(onlineUserIdsProvider);
       ref.invalidate(employeeProfileProvider);
       ref.invalidate(contactSearchProvider);
-      ref.invalidate(diaryFeedProvider);
+      invalidateAllDiaryFeeds(ref);
       ref.invalidate(userProfileProvider);
       ref.invalidate(chatControllerProvider);
     },

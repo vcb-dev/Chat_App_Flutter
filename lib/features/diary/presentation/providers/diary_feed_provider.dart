@@ -1,3 +1,4 @@
+import 'package:chat_app/features/diary/domain/diary_feed_source.dart';
 import 'package:chat_app/features/diary/domain/entities/diary_post.dart';
 import 'package:chat_app/features/diary/presentation/mappers/diary_post_mapper.dart';
 import 'package:chat_app/features/news/data/providers/news_reaction_users_provider.dart';
@@ -29,19 +30,30 @@ class DiaryFeedState {
   }
 }
 
-final diaryFeedProvider =
-    AsyncNotifierProvider<DiaryFeedNotifier, DiaryFeedState>(
-      DiaryFeedNotifier.new,
-    );
+final diaryFeedProvider = AsyncNotifierProvider.family<
+    DiaryFeedNotifier,
+    DiaryFeedState,
+    DiaryFeedSource>(DiaryFeedNotifier.new);
 
-class DiaryFeedNotifier extends AsyncNotifier<DiaryFeedState> {
+void invalidateAllDiaryFeeds(dynamic ref) {
+  for (final source in DiaryFeedSource.values) {
+    ref.invalidate(diaryFeedProvider(source));
+  }
+}
+
+class DiaryFeedNotifier
+    extends FamilyAsyncNotifier<DiaryFeedState, DiaryFeedSource> {
   static const _pageSize = 20;
 
+  late DiaryFeedSource _source;
+
   @override
-  Future<DiaryFeedState> build() async {
-    final page = await ref
-        .read(newsRepositoryProvider)
-        .fetchPublishedPosts(limit: _pageSize);
+  Future<DiaryFeedState> build(DiaryFeedSource source) async {
+    _source = source;
+    final page = await ref.read(newsRepositoryProvider).fetchPublishedPosts(
+          limit: _pageSize,
+          source: source.apiValue,
+        );
     return DiaryFeedState(
       posts: page.items.map((c) => c.toDiaryPost()).toList(),
       nextCursor: page.nextCursor,
@@ -51,9 +63,10 @@ class DiaryFeedNotifier extends AsyncNotifier<DiaryFeedState> {
   Future<void> refresh() async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final page = await ref
-          .read(newsRepositoryProvider)
-          .fetchPublishedPosts(limit: _pageSize);
+      final page = await ref.read(newsRepositoryProvider).fetchPublishedPosts(
+            limit: _pageSize,
+            source: _source.apiValue,
+          );
       return DiaryFeedState(
         posts: page.items.map((c) => c.toDiaryPost()).toList(),
         nextCursor: page.nextCursor,
@@ -72,9 +85,11 @@ class DiaryFeedNotifier extends AsyncNotifier<DiaryFeedState> {
     }
     state = AsyncData(current.copyWith(loadingMore: true));
     try {
-      final page = await ref
-          .read(newsRepositoryProvider)
-          .fetchPublishedPosts(limit: _pageSize, cursor: cursor);
+      final page = await ref.read(newsRepositoryProvider).fetchPublishedPosts(
+            limit: _pageSize,
+            cursor: cursor,
+            source: _source.apiValue,
+          );
       final merged = [
         ...current.posts,
         ...page.items.map((c) => c.toDiaryPost()),

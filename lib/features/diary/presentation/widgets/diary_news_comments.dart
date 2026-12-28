@@ -101,7 +101,7 @@ class _DiaryNewsCommentsState extends ConsumerState<DiaryNewsComments> {
   Future<void> _refresh() async {
     widget.onFeedRefresh?.call();
     if (_isFeed) {
-      ref.invalidate(diaryFeedProvider);
+      invalidateAllDiaryFeeds(ref);
     }
     if (_full) {
       await _loadRootPage(reset: true);
