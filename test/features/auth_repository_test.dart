@@ -11,14 +11,11 @@ class _StubAuthRemote extends AuthRemoteDataSource {
   _StubAuthRemote() : super(Dio(BaseOptions(baseUrl: 'http://test')));
 
   @override
-  Future<LoginResponse> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<LoginResponse> exchangeGoogle(String code) async {
     return LoginResponse(
       accessToken: 'jwt',
       refreshToken: 'refresh-token-value',
-      user: User(id: '1', displayName: 'Test', email: email),
+      user: User(id: '1', displayName: 'Test', email: 'a@b.c'),
     );
   }
 }
@@ -89,21 +86,21 @@ void main() {
     expect(parsed.user.displayName, 'An');
   });
 
-  test('signIn rejects empty credentials', () async {
+  test('signInWithGoogleCode rejects empty code', () async {
     final repo = AuthRepositoryImpl(
       _StubAuthRemote(),
       SessionStorage(_InMemorySecureStorage()),
     );
     expect(
-      () => repo.signIn(email: '', password: 'x'),
+      () => repo.signInWithGoogleCode(''),
       throwsArgumentError,
     );
   });
 
-  test('signIn persists access and refresh tokens', () async {
+  test('signInWithGoogleCode persists access and refresh tokens', () async {
     final session = SessionStorage(_InMemorySecureStorage());
     final repo = AuthRepositoryImpl(_StubAuthRemote(), session);
-    final user = await repo.signIn(email: 'a@b.c', password: 'secret');
+    final user = await repo.signInWithGoogleCode('one-time-code');
     expect(user.id, '1');
     expect(session.accessToken, 'jwt');
     expect(session.refreshToken, 'refresh-token-value');
